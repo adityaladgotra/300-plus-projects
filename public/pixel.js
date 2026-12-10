@@ -1,4 +1,5 @@
 (function(){
+ if(window.__ccTrackingStarted)return;window.__ccTrackingStarted=true;
  const C=window.CONFIG;let started=false,choice='';try{choice=localStorage.getItem('cc-ad-choice')||''}catch{}
  function permitted(){return navigator.globalPrivacyControl!==true&&choice!=='no'&&(choice==='yes'||C.MEASUREMENT_MODE==='automatic')}
  function cookie(name){try{return decodeURIComponent(document.cookie.split('; ').find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'')}catch{return ''}}

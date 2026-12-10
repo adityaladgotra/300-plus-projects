@@ -10,3 +10,10 @@
   Cache-Control: no-cache
 /pixel-v12.js
   Cache-Control: no-cache
+
+/pixel-v13.js
+  Cache-Control: no-store
+/config-v13.js
+  Cache-Control: no-store
+/release-v13.txt
+  Cache-Control: no-store

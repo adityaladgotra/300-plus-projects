@@ -57,3 +57,5 @@ Testing performed: JavaScript syntax, unit tests of settings/redirect, Meta even
 
 ## Updating an existing Git-connected site
 Copy the updated project contents into your existing repository folder, preserving its .git directory. Run npm test, git status, git add ., git commit -m "Polish checkout and measurement preferences", git push origin main. Cloudflare automatically deploys the configured production branch if enabled. Existing production variables remain in Cloudflare. No popup is displayed; the footer privacy setting retains opt-outs. Use automatic mode only where lawful; set META_MEASUREMENT_MODE=consent where prior consent is required.
+
+V1.3 deployment: use the existing repository and production branch main. Confirm /release-v13.txt displays release 1.3 and /api/config-v13 returns BUILD_VERSION 1.3 plus MEASUREMENT_MODE automatic (where lawful). The homepage uses new versioned assets, and all legacy pixel scripts are popup-free. Preserve .git and existing Cloudflare variables. Rotate any exposed Meta token and store its replacement as a Secret.
