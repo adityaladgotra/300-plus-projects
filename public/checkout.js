@@ -1,0 +1,5 @@
+(function(){const C=window.CONFIG;const links=[...document.querySelectorAll('[data-checkout-link]')];let navigating=false;
+ links.forEach(a=>{a.href=C.CHECKOUT_URL||'/go';a.target='_self';a.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(navigating)return;if(!C.CHECKOUT_URL){alert('Checkout is temporarily unavailable. Please contact us on WhatsApp.');return}navigating=true;a.dataset.original=a.innerHTML;a.textContent='Opening checkout…';a.classList.add('checkout-opening');a.setAttribute('aria-busy','true');try{window.checkoutEvent?.()}catch{};location.assign(C.CHECKOUT_URL)})});
+ addEventListener('pageshow',()=>{navigating=false;links.forEach(a=>{if(a.dataset.original){a.innerHTML=a.dataset.original;delete a.dataset.original}a.classList.remove('checkout-opening');a.removeAttribute('aria-busy')})});
+ function reveal(){const id=location.hash.slice(1);const el=document.getElementById(id);if(el?.tagName==='DETAILS')el.open=true}addEventListener('hashchange',reveal);reveal();
+})();

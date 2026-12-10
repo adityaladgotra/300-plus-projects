@@ -1,0 +1,81 @@
+/* Landing page motion + conversion extras. All animation switches off for visitors who prefer reduced motion. */
+#sprog{position:fixed;top:0;left:0;right:0;height:4px;z-index:9000;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--tom),var(--sun));pointer-events:none}
+/* hero entrance (starts when the loading screen has gone) */
+.hero .anim{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both paused}
+.hero.go .anim{animation-play-state:running}
+.hero .vid.anim{animation-name:heroPop;animation-duration:1s}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes heroPop{from{opacity:0;transform:translateY(24px) scale(.9) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.hprice{margin:14px 0 0;font-weight:800;font-size:15px}.hprice b{font:800 1.5rem "Baloo 2";color:var(--ink)}.hprice s{opacity:.6;margin:0 2px}
+.hprice .gd{font-weight:800}
+.btn.pulse{animation:pulse 2.6s infinite}
+.badge{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .75s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.pop{transform:translateY(22px) scale(.93)}
+.rv.in{opacity:1;transform:none}
+.rv.done{transition:transform .25s ease,box-shadow .25s ease,opacity .25s}
+.vol.done:hover,.x.done:hover,#bon li.done:hover{transform:translateY(-4px);box-shadow:0 12px 24px #1b2a4924}
+mark.sw{background-repeat:no-repeat;background-size:0% 100%;transition:background-size .9s cubic-bezier(.2,.7,.2,1) .35s}
+mark.sw.in{background-size:100% 100%}
+/* closing call to action */
+.fin{background:var(--ink);color:#fff;padding:60px 0;border-top:6px dashed var(--sun)}
+.fin h2{color:#fff}.fin mark{background:none;color:var(--sun)}.fin .badge{animation:none}
+.fsub{font-size:1.15rem;max-width:620px;margin:0 auto 22px}.fsub b{font:800 1.6rem "Baloo 2";color:var(--sun)}.fsub s{opacity:.6}
+.ftrust{margin:18px 0 0;font-size:14px;font-weight:800;opacity:.9}
+@media(prefers-reduced-motion:reduce){.rv,.hero .anim{opacity:1;transform:none;transition:none;animation:none}mark.sw{background-size:100% 100%;transition:none}.badge,.btn.pulse{animation:none}#sprog{display:none}}
+
+
+/* hero on phones: headline, then the video, then the rest */
+@media(max-width:760px){
+ .hero .wrap{gap:0}
+ .hero .wrap>div:first-child{display:contents}
+ .hero .wrap>div:first-child>:nth-child(1){order:1;justify-self:start}
+ .hero .wrap>div:first-child>:nth-child(2){order:2}
+ .hero .wrap>#hv{order:3;width:100%;margin:6px auto 18px}
+ .hero .wrap>div:first-child>:nth-child(3){order:4;margin-top:0}
+ .hero .wrap>div:first-child>:nth-child(4){order:5;justify-self:start}
+ .hero .wrap>div:first-child>:nth-child(5){order:6}
+ .hero .wrap>div:first-child>:nth-child(6){order:7}
+}
+/* bonuses ("gift") block */
+.bonimg{max-width:560px;background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+@media(max-width:600px){.bonimg{width:calc(100% + 28px);max-width:none;margin-left:-14px;margin-right:-14px}}
+#bon{max-width:560px;margin:14px auto 0}
+#bon li{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e3ebf7;border-left:6px solid var(--bc,#f3a15d);border-radius:14px;padding:12px 12px 12px 13px;margin:10px 0;text-align:left;box-shadow:0 6px 16px #1b2a4910}
+#bon i{width:30px;height:30px;line-height:30px;font-size:14px;background:var(--bc,var(--tom));flex:none}
+#bon span{flex:1;min-width:0;line-height:1.25}#bon b{display:block;font-size:15.5px}
+#bon small{display:block;font-size:13px;font-weight:700;color:#5b78a3;margin-top:2px}
+#bon em{margin-left:0;flex:none;font-size:12px;padding:3px 10px}
+/* footer payment icons: one row */
+.ft .pay{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:340px}
+.ft .pay .fpi{display:block;width:100%;height:auto;aspect-ratio:64/40;background:#fff;border-radius:7px}
+@media(max-width:520px){.fg .fpay{grid-column:1/-1}.ft .pay{margin:0 auto}}
+
+@media(max-width:600px){.price .shot img{width:auto;max-width:100%;max-height:200px;margin:0 auto}}
+
+/* price card: smaller text, volumes + FREE bonuses */
+.price .ck.sm{margin:12px 0 8px}.price .ck.sm li{font-size:14px;line-height:1.35;padding:4px 0 4px 30px}
+.price .ck.sm li:before{width:20px;height:20px;line-height:20px;font-size:12px;top:5px}
+.pgrp{text-align:left;background:#f4f8ff;border:2px solid #dbe5f4;border-radius:16px;padding:11px 12px 8px;margin:10px 0}
+.pgrp h4{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.pgrp ul{list-style:none;margin:0;padding:0}
+.pvol{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.pgrp li{display:flex;gap:7px;align-items:flex-start;padding:3px 0;font-size:12.5px;line-height:1.3;font-weight:700;color:#2a3d62}
+.pgrp li i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10.5px;line-height:18px;text-align:center}
+.pgrp.free{background:#effcf4;border-color:#bfe9d4}.pgrp.free li i{background:#16a34a}
+.pgrp.free h4 em{margin-left:auto;font-style:normal;background:#22c55e;color:#fff;border-radius:8px;padding:2px 11px;font-size:11.5px;letter-spacing:.04em}
+.save9{display:inline-block;background:#effcf4;border:1px solid #bfe9d4;color:#15803d;font-weight:800;font-size:12.5px;border-radius:99px;padding:3px 12px;margin:2px 0 8px}.save9[hidden]{display:none}
+/* attention effects */
+.price.in{animation:pglow 3.2s ease-in-out 1.2s infinite}
+@keyframes pglow{0%,100%{box-shadow:0 0 0 0 #ffc83d00}50%{box-shadow:0 0 0 12px #ffc83d38}}
+.price.in .pgrp.free h4 em{animation:fpop .7s .6s both}
+@keyframes fpop{from{transform:scale(0) rotate(-14deg)}60%{transform:scale(1.25) rotate(4deg)}to{transform:none}}
+.btn.pulse{position:relative;overflow:hidden}
+.btn.pulse:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:bshine 3.6s infinite}
+@keyframes bshine{0%{left:-60%}55%,100%{left:140%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.price.in,.btn.pulse:after,.price.in .pgrp.free h4 em{animation:none}}
+/* footer: payment icons fill their blocks */
+.ft .pay{max-width:360px}.ft .pay .fpi{aspect-ratio:60/36;border-radius:8px}
+@media(min-width:821px){.fg{grid-template-columns:1.5fr .9fr .9fr 1.5fr}}
