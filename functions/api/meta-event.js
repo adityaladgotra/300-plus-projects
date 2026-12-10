@@ -5,7 +5,8 @@ export async function onRequestPost({request,env}) {
  if(request.headers.get('origin')!==origin || request.headers.get('sec-fetch-site')==='cross-site')return response({error:'Invalid origin'},403);
  if(!config.PIXEL_ID||!env.META_CAPI_TOKEN)return response({error:'Tracking not configured'},503);
  let body;try{const raw=await request.text();if(raw.length>4096)return response({error:'Request too large'},413);body=JSON.parse(raw)}catch{return response({error:'Invalid event'},400)}
- if(!body||body.consent!==true||!['PageView','ViewContent','InitiateCheckout'].includes(body.event_name)||typeof body.event_id!=='string'||!/^[A-Za-z0-9_-]{8,100}$/.test(body.event_id))return response({error:'Invalid event'},400);
+ if(request.headers.get('Sec-GPC')==='1')return response({error:'Measurement disabled'},403);
+ if(!body||body.measurement!==true||(config.MEASUREMENT_MODE==='consent'&&body.consent!==true)||!['PageView','ViewContent','InitiateCheckout'].includes(body.event_name)||typeof body.event_id!=='string'||!/^[A-Za-z0-9_-]{8,100}$/.test(body.event_id))return response({error:'Invalid event'},400);
  let url;try{url=new URL(body.url);if(url.origin!==origin)throw Error();url.hash='';url.search=''}catch{return response({error:'Invalid source URL'},400)}
  const user_data={client_user_agent:request.headers.get('user-agent')||'unknown'};
  const ip=request.headers.get('CF-Connecting-IP');if(ip)user_data.client_ip_address=ip;

@@ -189,4 +189,15 @@ netlify-drawer,#netlify-drawer,.netlify-badge,[id^="netlify-"],[class^="netlify-
 .ft2 .fb2 .rzn{margin:0 0 8px;color:#c5d6f5;font-size:13px}
 /* Projects-only preview and same-page policies. */
 .project-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px}.project-preview img{width:100%;height:auto;display:block;border-radius:6px;object-fit:contain}
-#policies details{scroll-margin-top:20px}#policies details h3{margin:14px 0 4px}#policies details ul{padding-left:24px}#policies details p,#policies details li{font-size:15px}#policies{padding-bottom:28px}.ad-choice{position:fixed;bottom:12px;left:12px;right:12px;max-width:520px;z-index:9000;background:#fff;color:#1b2a49;border:2px solid #1b2a49;border-radius:14px;box-shadow:0 4px 20px #0003;padding:14px;margin:auto}.ad-choice p{font-size:14px;margin:0 0 10px}.ad-choice .actions{display:flex;gap:8px;flex-wrap:wrap}.ad-choice button{font:inherit;font-weight:800;padding:8px 14px;border:1px solid #1b2a49;border-radius:9px;background:#fff;cursor:pointer}.ad-choice button:first-child{background:#ffc93c}.ad-choice[hidden]{display:none}.checkout-opening{opacity:.75;pointer-events:none}
+#policies details{scroll-margin-top:20px}#policies details h3{margin:14px 0 4px}#policies details ul{padding-left:24px}#policies details p,#policies details li{font-size:15px}#policies{padding-bottom:28px} .ad-pref{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px}.ad-pref:disabled{opacity:.6;cursor:default}#ad-status{font-size:14px}
+/* Stable, touch-friendly checkout buttons; no navigation delay. */
+.btn[data-checkout-link]{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2;min-height:48px;box-sizing:border-box;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.btn[data-checkout-link]:hover{filter:brightness(1.05)}}
+[data-checkout-link].checkout-opening{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.2;white-space:normal;text-align:center;animation:none!important;cursor:progress;pointer-events:none;filter:brightness(.96)}
+.checkout-spinner{display:inline-block;width:1em;height:1em;flex:0 0 1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:checkout-spin .7s linear infinite;box-sizing:border-box}
+.checkout-label{min-width:0;overflow-wrap:normal;text-align:center}
+@keyframes checkout-spin{to{transform:rotate(360deg)}}
+@media(max-width:420px){.sticky .btn[data-checkout-link]{padding:11px 12px;font-size:1rem;min-width:0;flex-shrink:1}.sticky .pp{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.checkout-spinner{animation:none}.btn[data-checkout-link]{transition:none}}
+
+[data-checkout-link].checkout-opening{min-width:min(var(--checkout-width,0px),100%);max-width:100%}

@@ -2,6 +2,7 @@
 window.CONFIG = {
   CHECKOUT_URL: "",
   CAPI_ENABLED: false,
+  MEASUREMENT_MODE: "consent", // safe fallback if runtime configuration is unavailable
   PIXEL_ID: "",   // also set META_PIXEL_ID + META_CAPI_TOKEN in Cloudflare secrets for server events (see README)
   // >>> TO CHANGE THE PRICE EDIT ONLY THESE TWO LINES, THEN REDEPLOY. Landing page and Pixel value follow; external checkout price must be updated separately. <<<
   PRICE: 199,                     // displayed selling price (INR)

@@ -11,3 +11,6 @@ META_PIXEL_ID=
 META_CAPI_TOKEN=
 META_GRAPH_VERSION=v25.0
 # META_TEST_EVENT_CODE=
+
+# Use consent where prior opt-in is required.
+META_MEASUREMENT_MODE=automatic

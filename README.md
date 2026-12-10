@@ -29,6 +29,7 @@ Independent Cloudflare Pages website based on the V2.4 homepage. Only one HTML p
 | GUARANTEE_DAYS | 14 (verify you honor it) |
 | BUSINESS_DETAILS | Actual legal business name/address |
 | PRELOADER_ENABLED | true |
+| META_MEASUREMENT_MODE | automatic (default; use consent where prior consent is required) |
 | META_PIXEL_ID | Your actual Pixel/Dataset ID (public identifier) |
 | META_CAPI_TOKEN | Your actual Conversions API access token (SECRET) |
 | META_GRAPH_VERSION | v25.0 (optional; default) |
@@ -37,9 +38,9 @@ Independent Cloudflare Pages website based on the V2.4 homepage. Only one HTML p
 The display price is NOT the amount charged by SuperProfile. Change actual checkout price separately there. No database or Netlify variables needed. No real keys included. Do not commit .dev.vars or .env. The config endpoint exposes only explicitly public values, never the CAPI token. With no checkout URL, the purchase buttons show an unavailable message. Only superprofile.bio HTTPS URLs are accepted.
 
 ## Meta tracking
-Events Manager > Data Sources/Datasets > select Pixel > Settings > Conversions API > manual setup / Generate access token (labels may vary). Copy the Pixel ID and token into Cloudflare as above. If you lack permissions, ask the dataset administrator. Do not put the token in public/config.js. The included code loads Pixel and sends server events after the visitor allows advertising measurement. PageView and ViewContent are sent once on normal page load with consent; each purchase CTA click sends InitiateCheckout (not FAQ, WhatsApp or 3D controls). Browser and server use matching event IDs. The server uses the configured price, not a client-supplied amount. No Purchase event is emitted here. Track completed payments separately through supported SuperProfile integrations. Avoid duplicate Pixel installations.
+Events Manager > Data Sources/Datasets > select Pixel > Settings > Conversions API > manual setup / Generate access token (labels may vary). Copy the Pixel ID and token into Cloudflare as above. If you lack permissions, ask the dataset administrator. Do not put the token in public/config.js. The included code loads Pixel and sends server events automatically in automatic mode where permitted, unless the visitor opts out or sends Global Privacy Control. PageView and ViewContent are sent once on normal page load when measurement is enabled; each purchase CTA click sends InitiateCheckout (not FAQ, WhatsApp or 3D controls). Browser and server use matching event IDs. The server uses the configured price, not a client-supplied amount. No Purchase event is emitted here. Track completed payments separately through supported SuperProfile integrations. Avoid duplicate Pixel installations.
 
-To test: Events Manager > Test Events, use the optional server test code in META_TEST_EVENT_CODE, redeploy, open the website with a clean browser, allow advertising measurement, click any buy button. Check PageView, ViewContent, InitiateCheckout, browser/server event IDs and value/currency. Remove test code and redeploy. Browser ad blockers/consent and network failures may affect tracking. The public event API validates origin and event types; it is not an authenticated event source. Consider Cloudflare rate limiting on /api/meta-event before large ad campaigns. No secret data in logs.
+To test: Events Manager > Test Events, use the optional server test code in META_TEST_EVENT_CODE, redeploy, open the website with a clean browser (enable measurement in the footer if using consent mode), click any buy button. Check PageView, ViewContent, InitiateCheckout, browser/server event IDs and value/currency. Remove test code and redeploy. Browser ad blockers/consent and network failures may affect tracking. The public event API validates origin and event types; it is not an authenticated event source. Consider Cloudflare rate limiting on /api/meta-event before large ad campaigns. No secret data in logs.
 
 ## Local development
 Copy `.dev.vars.example` to `.dev.vars`, fill actual or test values, then `npx wrangler pages dev public`. A plain static file server does not execute Pages Functions. Use matching local configuration and do not commit the private file. `npm test` runs offline unit tests with mocked Meta response.
@@ -53,3 +54,6 @@ Copy `.dev.vars.example` to `.dev.vars`, fill actual or test values, then `npx w
 - Verify actual browser and server events in Meta Events Manager.
 
 Testing performed: JavaScript syntax, unit tests of settings/redirect, Meta event payload and rejection cases, one-page/CTA checks, original asset preservation. Browser test was attempted but blocked by environment policy. No live Cloudflare deployment, actual Meta credentials or SuperProfile transaction were tested.
+
+## Updating an existing Git-connected site
+Copy the updated project contents into your existing repository folder, preserving its .git directory. Run npm test, git status, git add ., git commit -m "Polish checkout and measurement preferences", git push origin main. Cloudflare automatically deploys the configured production branch if enabled. Existing production variables remain in Cloudflare. No popup is displayed; the footer privacy setting retains opt-outs. Use automatic mode only where lawful; set META_MEASUREMENT_MODE=consent where prior consent is required.
