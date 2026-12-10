@@ -1,3 +1,12 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+/index.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/pixel.js
+  Cache-Control: no-cache
+/pixel-v12.js
+  Cache-Control: no-cache
